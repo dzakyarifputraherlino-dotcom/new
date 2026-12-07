@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mempertahankan Kemerdekaan: Meja Perundingan dan Medan Pertempuran</title>
+<meta name="description" content="Dua jalan mempertahankan kemerdekaan Indonesia: diplomasi lewat Agresi Militer Belanda I (1947) dan revolusi fisik lewat Pertempuran Surabaya (1945).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--p:#EDEFF1;--i:#161A22;--r:#C8102E;--b:#2B4A6F;--m:#DCE3EA;--e:cubic-bezier(.2,.9,.1,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--p);color:var(--i);font:400 1.15rem/1.75 Newsreader,Georgia,serif;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--r);outline-offset:4px}
+h1,h2,h3,.d{font-family:Archivo,Impact,sans-serif;font-stretch:62%;font-weight:900;line-height:.92;text-transform:uppercase}
+p{max-width:64ch}p+p{margin-top:1em}
+#bar{position:fixed;inset:0 auto auto 0;height:5px;width:100%;background:var(--r);transform:scaleX(0);transform-origin:0 50%;z-index:50}
+.cur{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid var(--r);border-radius:50%;pointer-events:none;z-index:60;mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s,background .3s}
+.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:#fff}
+@media(pointer:coarse){.cur{display:none}}
+/* kinetic type */
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.c{display:inline-block;transform:translateY(112%) rotate(9deg);transition:transform 1s var(--e) calc(var(--i)*38ms)}
+.in .c,.in.c{transform:none}
+.wipe{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path 1.1s var(--e),transform 1.1s var(--e)}
+.in.wipe,.in .wipe{clip-path:inset(0);transform:none}
+/* hero */
+.hero{min-height:100svh;padding:12vh 6vw 8vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.hero h1{font-size:15.2vw;letter-spacing:-.01em}
+.hero h1 .l2{color:var(--r)}
+.hero .sub{margin-top:4vh;font-size:1.35rem}
+.orb{position:absolute;right:-8vw;top:8vh;width:38vw;height:38vw;background:var(--r);border-radius:50%;animation:pulse 6s ease-in-out infinite}
+.orb2{position:absolute;right:20vw;top:30vh;width:14vw;height:14vw;border:3px solid var(--b);border-radius:50%;animation:pulse 6s -3s ease-in-out infinite}
+.sq{position:absolute;left:6vw;top:10vh;width:7vw;height:7vw;background:var(--b);animation:spin 14s linear infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{position:absolute;left:50%;top:14vh;width:150px;height:150px;animation:spin 18s linear infinite}
+.ring text{font:700 13.5px Archivo,sans-serif;fill:var(--i);letter-spacing:.14em}
+.hint{position:absolute;right:6vw;bottom:8vh;font:600 .95rem Archivo,sans-serif}
+/* marquee */
+.mq{overflow:hidden;background:var(--i);color:var(--p);padding:2.2vh 0;transform:skewX(var(--k,0deg))}
+.mq div{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq span{font:900 clamp(2rem,6vw,5rem)/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;padding-right:3vw;white-space:nowrap}
+.mq span:nth-child(even){color:var(--r)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.sec{position:relative;padding:16vh 6vw;isolation:isolate;overflow:hidden}
+.sec.circ::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);clip-path:circle(var(--r0,0%) at 50% 0)}
+#diplomasi{--bg:var(--m);--a:var(--b)}
+#revolusi{--bg:var(--r);--a:#fff;color:#fff}
+#revolusi ::selection{background:#fff;color:var(--r)}
+.big{font-size:clamp(3rem,11vw,10.5rem)}
+.sec h2{color:var(--a,var(--i))}
+.ghost{position:absolute;right:-2vw;top:4vh;z-index:-1;font:900 28vw/1 Archivo,sans-serif;font-stretch:62%;-webkit-text-stroke:2px var(--a);color:transparent;opacity:.22;pointer-events:none}
+.lead{font-size:1.5rem;line-height:1.5;margin-top:5vh;max-width:46ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:3vw;margin:8vh 0}
+.stats b{display:block;font:900 clamp(3rem,7vw,6rem)/1 Archivo,sans-serif;font-stretch:62%;color:var(--a)}
+.stats span{font-size:1rem;display:block;max-width:20ch}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4vw;padding:7vh 0;border-top:2px solid currentColor}
+.ch h3{font-size:clamp(1.8rem,3.6vw,3.2rem);position:sticky;top:6vh;align-self:start;color:var(--a)}
+.ch ul{padding-left:1.2em;margin-top:1em;max-width:64ch}.ch li{margin:.5em 0}
+.note{border-left:6px solid var(--a);padding:.2em 0 .2em 1.2em;margin-top:1.4em;font-style:italic}
+/* horizontal timeline */
+.hs{height:300vh;position:relative;margin:6vh -6vw}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;gap:2vw;padding:0 6vw;will-change:transform}
+.nohs{height:auto}.nohs .stick{position:static;height:auto;overflow-x:auto;padding:4vh 0}
+.ev{flex:0 0 min(78vw,400px);border-top:6px solid var(--a);padding:2.2vh 0 0;transition:transform .5s var(--e)}
+.ev:hover{transform:translateY(-12px)}
+.ev .d{font-size:clamp(2.4rem,5vw,4rem);color:var(--a);display:block;margin-bottom:.4em}
+.ev p{font-size:1.05rem;line-height:1.55}
+.tl{font:700 1rem Archivo,sans-serif;margin:0 6vw 2vh}
+/* people */
+.ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2vw;margin-top:3vh}
+.card{border:2px solid currentColor;padding:1.4em;transition:background .4s,color .4s,transform .3s var(--e);transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0))}
+.card:hover{background:var(--a);color:var(--bgc,#fff)}
+#diplomasi .card:hover{color:#fff}
+#revolusi .card:hover{color:var(--r)}
+.card b{font:800 1.3rem/1.1 Archivo,sans-serif;font-stretch:75%;text-transform:uppercase;display:block;margin-bottom:.4em}
+.card p{font-size:1rem;line-height:1.5}
+/* choose */
+.two{display:grid;grid-template-columns:1fr 1fr;min-height:62vh}
+.two a{text-decoration:none;padding:6vh 4vw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:color .5s}
+.two a::before{content:"";position:absolute;inset:0;background:var(--k2);transform:translateY(100%);transition:transform .7s var(--e);z-index:-1}
+.two a:hover::before{transform:none}
+.two a:hover{color:#fff}
+.two a:nth-child(1){--k2:var(--b);background:var(--m)}
+.two a:nth-child(2){--k2:var(--r);background:#F3D9DD}
+.two .d{font-size:clamp(2.4rem,6vw,5.5rem)}
+.two small{font-size:1.05rem;max-width:34ch;display:block;margin-top:2vh}
+.btn{display:inline-block;margin-top:4vh;padding:1em 1.8em;border:2px solid currentColor;border-radius:99px;font:700 1rem Archivo,sans-serif;text-decoration:none;transition:transform .2s}
+/* table */
+.tb{overflow-x:auto;margin-top:5vh}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:1.02rem;line-height:1.5}
+th,td{text-align:left;padding:1.1em 1em;border-bottom:2px solid var(--i);vertical-align:top}
+th{font:800 1.2rem Archivo,sans-serif;font-stretch:75%;text-transform:uppercase}
+th:nth-child(2){color:var(--b)}th:nth-child(3){color:var(--r)}
+td:first-child{font-weight:600;width:16%}
+footer{padding:12vh 6vw 8vh;background:var(--i);color:var(--p)}
+footer h2{font-size:clamp(2.6rem,9vw,8rem)}footer h2 em{font-style:normal;color:var(--r)}
+footer small{display:block;margin-top:6vh;opacity:.7;font-size:.95rem;max-width:70ch}
+@media(max-width:800px){.ch{grid-template-columns:1fr}.ch h3{position:static}.two{grid-template-columns:1fr}.hero h1{font-size:17vw}.ring{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.c,.wipe{transform:none!important;clip-path:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div class="cur"></div>
+
+<header class="hero" id="atas">
+  <div class="orb" data-p=".12"></div><div class="orb2" data-p="-.1"></div><div class="sq" data-p=".2"></div>
+  <svg class="ring" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="rp" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text><textPath href="#rp">DIPLOMASI + REVOLUSI FISIK + 1945 + 1947 +</textPath></text></svg>
+  <h1 aria-label="Mempertahankan Kemerdekaan"><span data-split class="l1">Mempertahankan</span><br><span data-split class="l2">Kemerdekaan</span></h1>
+  <p class="sub wipe">Proklamasi 17 Agustus 1945 baru permulaan. Kemerdekaan harus dipertahankan di meja perundingan dan di medan pertempuran.</p>
+  <span class="hint">Gulir ke bawah</span>
+</header>
+
+<div class="mq" aria-hidden="true"><div><span>Diplomasi</span><span>Revolusi Fisik</span><span>Merdeka atau Mati</span><span>Jalur Perundingan</span><span>Diplomasi</span><span>Revolusi Fisik</span><span>Merdeka atau Mati</span><span>Jalur Perundingan</span></div></div>
+
+<section class="sec" id="intro">
+  <h2 class="big" data-split>Dua jalan, satu tujuan</h2>
+  <p class="lead wipe">Setelah Jepang menyerah, Belanda ingin kembali berkuasa di Indonesia. Pasukan Sekutu datang untuk melucuti tentara Jepang, dan Belanda lewat NICA ikut membonceng. Republik yang baru berdiri harus menjawab dengan dua cara sekaligus.</p>
+  <div class="ch"><h3 class="wipe">Jalur diplomasi</h3><div class="wipe"><p>Berjuang dengan perundingan, perjanjian, lobi antarnegara, dan pengaduan ke forum internasional seperti PBB. Tujuannya mendapat pengakuan hukum (de facto dan de jure) dan menunjukkan kepada dunia bahwa Indonesia adalah negara berdaulat, bukan sekadar pemberontakan di wilayah jajahan.</p></div></div>
+  <div class="ch"><h3 class="wipe">Revolusi fisik</h3><div class="wipe"><p>Berjuang dengan senjata: Tentara Keamanan Rakyat (TKR), laskar, pemuda, ulama, dan rakyat biasa melawan pasukan asing. Tujuannya mempertahankan wilayah, menunjukkan tekad rakyat, dan memberi kekuatan tawar bagi para perunding.</p></div></div>
+  <div class="ch"><h3 class="wipe">Saling melengkapi</h3><div class="wipe"><p>Perlawanan di lapangan membuat dunia sadar bahwa Republik punya dukungan rakyat. Perundingan memberi waktu, legitimasi, dan tekanan internasional bagi pihak lawan. Tanpa perlawanan, diplomasi tidak punya daya tawar. Tanpa diplomasi, perlawanan sulit diakui dunia. Di halaman ini ada dua contoh nyata: <b>Agresi Militer Belanda I (21 Juli 1947)</b> dan <b>Pertempuran Surabaya (10 November 1945)</b>.</p></div></div>
+</section>
+
+<div class="two">
+  <a href="#diplomasi"><span class="d">Diplomasi</span><span><small>Agresi Militer Belanda I, 21 Juli 1947: serangan militer yang dijawab di PBB.</small></span></a>
+  <a href="#revolusi"><span class="d">Revolusi fisik</span><span><small>Pertempuran Surabaya, 10 November 1945: kota yang menolak menyerah.</small></span></a>
+</div>
+
+<!-- ===== DIPLOMASI ===== -->
+<section class="sec circ" id="diplomasi">
+  <div class="ghost" data-p="-.15">1947</div>
+  <h2 class="big" data-split>Agresi Militer Belanda I</h2>
+  <p class="lead wipe">Pada tengah malam 21 Juli 1947 Belanda menyerbu wilayah Republik dengan sebutan Operatie Product, dan menyebutnya "aksi polisionil". Serangan itu justru membuka jalan bagi diplomasi Indonesia di tingkat dunia.</p>
+  <div class="stats">
+    <div><b data-n="14">0</b><span>hari dari serangan sampai gencatan senjata (21 Juli - 4 Agustus 1947)</span></div>
+    <div><b data-n="2">0</b><span>resolusi Dewan Keamanan PBB (No. 27 dan No. 31)</span></div>
+    <div><b data-n="3">0</b><span>negara anggota Komisi Tiga Negara: Australia, Belgia, Amerika Serikat</span></div>
+    <div><b data-n="1947">0</b><span>tahun ketika Indonesia pertama kali dibela di forum PBB</span></div>
+  </div>
+
+  <div class="hs"><div class="stick"><div class="track">
+    <div class="ev"><span class="d">15 Nov 1946</span><p>Naskah Perjanjian Linggarjati disepakati. Belanda mengakui secara de facto kekuasaan Republik atas Jawa, Madura, dan Sumatra.</p></div>
+    <div class="ev"><span class="d">25 Mar 1947</span><p>Linggarjati ditandatangani resmi di Jakarta. Kedua pihak sepakat membentuk negara federal dalam Uni Indonesia-Belanda.</p></div>
+    <div class="ev"><span class="d">20 Jul 1947</span><p>Gubernur Jenderal Van Mook menyatakan di radio bahwa Belanda tidak lagi terikat pada Linggarjati.</p></div>
+    <div class="ev"><span class="d">21 Jul 1947</span><p>Tengah malam, Operatie Product dimulai di Jawa dan Sumatra.</p></div>
+    <div class="ev"><span class="d">29 Jul 1947</span><p>AURI membalas dengan serangan udara ke Semarang, Salatiga, dan Ambarawa. Pada hari yang sama pesawat Dakota VT-CLA ditembak jatuh di Bantul.</p></div>
+    <div class="ev"><span class="d">30 Jul 1947</span><p>India dan Australia membawa masalah Indonesia ke Dewan Keamanan PBB.</p></div>
+    <div class="ev"><span class="d">1 Agu 1947</span><p>Resolusi 27: Dewan Keamanan menyerukan penghentian permusuhan.</p></div>
+    <div class="ev"><span class="d">4 Agu 1947</span><p>Perintah gencatan senjata berlaku antara Republik dan Belanda.</p></div>
+    <div class="ev"><span class="d">14 Agu 1947</span><p>Sutan Sjahrir berpidato di Dewan Keamanan PBB atas nama Republik Indonesia.</p></div>
+    <div class="ev"><span class="d">25 Agu 1947</span><p>Resolusi 31: Komisi Jasa Baik dibentuk. Di Indonesia dikenal sebagai Komisi Tiga Negara (KTN).</p></div>
+    <div class="ev"><span class="d">17 Jan 1948</span><p>Perundingan Renville ditandatangani di atas kapal USS Renville, hasil mediasi KTN.</p></div>
+  </div></div></div>
+
+  <div class="ch"><h3 class="wipe">Latar belakang</h3><div class="wipe">
+    <p>Perjanjian Linggarjati (1946-1947) adalah kompromi yang rapuh. Isi pasalnya menyebut pengakuan de facto atas Jawa, Madura, dan Sumatra, tetapi kedua pihak menafsirkannya berbeda. Republik menganggapnya langkah menuju kedaulatan penuh, sedangkan Belanda menganggapnya jalan untuk mengembalikan kendali lewat negara federal buatannya.</p>
+    <p>Di balik itu ada kepentingan ekonomi. Belanda ingin menguasai kembali perkebunan di Sumatra Timur, ladang minyak di sekitar Palembang, serta pelabuhan dan lumbung beras di Jawa. Perang dunia membuat ekonomi Belanda hancur, dan Hindia Belanda dianggap kunci untuk bangkit.</p>
+    <p>Pada Juni 1947 Belanda mengajukan ultimatum yang menuntut pasukan keamanan bersama (gendarmerie) di wilayah Republik. Republik menolak karena itu berarti hilangnya kedaulatan. Belanda memakai penolakan itu sebagai alasan menyerang, dan menuduh Republik melanggar kesepakatan.</p></div></div>
+
+  <div class="ch"><h3 class="wipe">Jalannya agresi</h3><div class="wipe">
+    <p>Operasi dilancarkan serentak dengan kekuatan besar: tank, kendaraan lapis baja, pesawat, dan kapal perang. Di Jawa sasarannya pelabuhan, jalur logistik, dan kota-kota penting di Jawa Barat, Jawa Tengah, dan Jawa Timur. Di Sumatra sasarannya perkebunan, ladang minyak, dan batubara.</p>
+    <p>TNI yang peralatannya kalah jauh memilih mundur ke pedalaman. Mereka merusak jembatan dan fasilitas penting agar tidak dipakai musuh, lalu menyerang pos-pos Belanda lewat gerilya. Strategi ini menjadi bibit perang gerilya yang kelak dipimpin Jenderal Sudirman.</p>
+    <ul><li>Ribuan warga mengungsi dari kota-kota yang diserang.</li><li>Jalur kereta api, jembatan, dan jalan di Jawa banyak yang rusak.</li><li>Garis depan terbentuk di antara wilayah yang diduduki Belanda dan wilayah Republik.</li></ul></div></div>
+
+  <div class="ch"><h3 class="wipe">Perlawanan udara dan korban kemanusiaan</h3><div class="wipe">
+    <p>Pada 29 Juli 1947 Angkatan Udara Republik (AURI) melancarkan serangan balasan memakai pesawat peninggalan Jepang seperti Cureng, Guntai, dan Cukiu. Sasarannya kedudukan Belanda di Semarang, Salatiga, dan Ambarawa. Serangan ini tidak sebanding secara kekuatan, tetapi menunjukkan bahwa Republik tidak pasif.</p>
+    <p>Sore harinya pesawat Dakota VT-CLA yang membawa bantuan obat-obatan Palang Merah dari Malaya ditembak jatuh pesawat Belanda di dekat Yogyakarta. Tiga perintis AURI gugur: Adisutjipto, Abdulrahman Saleh, dan Adisumarmo Wiryokusumo. Peristiwa ini mengundang simpati dunia dan diperingati sebagai Hari Bakti TNI Angkatan Udara.</p></div></div>
+
+  <div class="ch"><h3 class="wipe">Perang di meja diplomasi</h3><div class="wipe">
+    <p>Belanda menyebut serangannya urusan dalam negeri. Republik membantah dengan membawa kasus ini ke luar. Dua negara yang bersimpati, India dan Australia, mengajukan masalah ini ke Dewan Keamanan PBB pada 30 Juli 1947, dan itu mengubah sifat konflik: dari "urusan dalam negeri Belanda" menjadi masalah internasional yang mengancam perdamaian.</p>
+    <p>Dewan Keamanan mengeluarkan Resolusi 27 pada 1 Agustus yang menyerukan penghentian permusuhan, lalu Resolusi 31 pada 25 Agustus yang membentuk Komisi Jasa Baik. Anggotanya Australia (dipilih Indonesia), Belgia (dipilih Belanda), dan Amerika Serikat (dipilih bersama) sebagai penengah.</p>
+    <ul><li>Sutan Sjahrir menyampaikan pidato di PBB dan menjelaskan bahwa Indonesia sudah berdiri sebagai negara dan rakyatnya menolak dijajah kembali.</li><li>Haji Agus Salim menggalang dukungan negara-negara Timur Tengah. Mesir sudah lebih dulu mengakui Indonesia pada 1946.</li><li>Soemitro Djojohadikoesoemo dan Soedjatmoko bekerja di kantor perwakilan Indonesia di luar negeri.</li></ul>
+    <p class="note">Pelajaran: kekuatan senjata Republik jauh di bawah Belanda, tetapi lewat diplomasi Indonesia berhasil membuat Belanda berhadapan dengan opini dunia.</p></div></div>
+
+  <div class="ch"><h3 class="wipe">Hasil dan dampak</h3><div class="wipe">
+    <p>Belanda menguasai wilayah baru yang menguntungkan secara ekonomi, tetapi harus menerima gencatan senjata di bawah tekanan internasional. Perundingan Renville (Januari 1948) menetapkan Garis Van Mook, sehingga Republik kehilangan banyak wilayah yang kaya. Hasil ini sering dikritik sebagai kerugian bagi Republik.</p>
+    <p>Namun hasil jangka panjangnya penting: Indonesia sudah diakui sebagai pihak sah di PBB, dan simpati dunia terus tumbuh. Tekanan itu mencapai puncaknya setelah Agresi Militer Belanda II (Desember 1948) dan berujung pada Konferensi Meja Bundar serta pengakuan kedaulatan pada 27 Desember 1949.</p></div></div>
+
+  <div class="ch"><h3 class="wipe">Tokoh diplomasi</h3><div class="wipe"><div class="ppl">
+    <div class="card"><b>Sutan Sjahrir</b><p>Pidato di Dewan Keamanan PBB dan wajah diplomasi muda Indonesia.</p></div>
+    <div class="card"><b>Haji Agus Salim</b><p>Menggalang dukungan negara-negara Arab dan Timur Tengah.</p></div>
+    <div class="card"><b>Soemitro dan Soedjatmoko</b><p>Bekerja di kantor perwakilan Indonesia di luar negeri.</p></div>
+    <div class="card"><b>India dan Australia</b><p>Negara pertama yang membawa masalah Indonesia ke PBB.</p></div>
+  </div></div></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div><span>Merdeka atau Mati</span><span>10 November 1945</span><span>Hari Pahlawan</span><span>Surabaya</span><span>Merdeka atau Mati</span><span>10 November 1945</span><span>Hari Pahlawan</span><span>Surabaya</span></div></div>
+
+<!-- ===== REVOLUSI ===== -->
+<section class="sec circ" id="revolusi">
+  <div class="ghost" data-p="-.15">1945</div>
+  <h2 class="big" data-split>Pertempuran Surabaya</h2>
+  <p class="lead wipe">Pada 10 November 1945 pasukan Inggris menyerang Surabaya dari darat, laut, dan udara. Rakyat yang kekuatannya jauh di bawah tetap melawan selama berminggu-minggu. Tanggal itu kini diperingati sebagai Hari Pahlawan.</p>
+  <div class="stats">
+    <div><b data-n="6000">0</b><span>pasukan Brigade 49 Inggris mendarat pada 25 Oktober 1945</span></div>
+    <div><b data-n="15000">0</b><span>pasukan Inggris dalam serangan 10 November (perkiraan)</span></div>
+    <div><b data-n="3">0</b><span>minggu pertempuran besar mempertahankan kota</span></div>
+    <div><b data-n="1959">0</b><span>tahun 10 November ditetapkan sebagai Hari Pahlawan</span></div>
+  </div>
+
+  <div class="hs"><div class="stick"><div class="track">
+    <div class="ev"><span class="d">17 Agu 1945</span><p>Proklamasi kemerdekaan. Di Surabaya pemuda mulai melucuti senjata Jepang.</p></div>
+    <div class="ev"><span class="d">19 Sep 1945</span><p>Insiden Hotel Yamato: bendera Belanda dikibarkan, pemuda merobek warna birunya menjadi merah putih.</p></div>
+    <div class="ev"><span class="d">22 Okt 1945</span><p>KH Hasyim Asy'ari menyerukan Resolusi Jihad: membela tanah air hukumnya wajib.</p></div>
+    <div class="ev"><span class="d">25 Okt 1945</span><p>Brigade 49 pimpinan Brigjen A.W.S. Mallaby mendarat di Tanjung Perak.</p></div>
+    <div class="ev"><span class="d">27-29 Okt</span><p>Pertempuran pertama. Pasukan Inggris terdesak dan posisi mereka hampir runtuh.</p></div>
+    <div class="ev"><span class="d">30 Okt 1945</span><p>Setelah Soekarno, Hatta, dan Amir Sjarifuddin turun tangan, gencatan senjata disepakati. Mallaby tewas di dekat Jembatan Merah.</p></div>
+    <div class="ev"><span class="d">9 Nov 1945</span><p>Mayjen E.C. Mansergh mengeluarkan ultimatum: serahkan senjata sebelum pukul 06.00 pagi 10 November.</p></div>
+    <div class="ev"><span class="d">10 Nov 1945</span><p>Gubernur Soerjo menolak ultimatum. Pertempuran besar pecah.</p></div>
+    <div class="ev"><span class="d">Akhir Nov</span><p>Kota dikuasai Inggris, tetapi perlawanan berlanjut di pinggiran dan luar kota.</p></div>
+  </div></div></div>
+
+  <div class="ch"><h3 class="wipe">Latar belakang</h3><div class="wipe">
+    <p>Setelah Jepang kalah, Surabaya menjadi salah satu kota paling siap melawan. Pemuda, mantan tentara Peta dan Heiho, dan rakyat berhasil melucuti senjata tentara Jepang. Hasilnya ribuan senjata api, amunisi, dan kendaraan jatuh ke tangan rakyat.</p>
+    <p>Pada 19 September 1945 beberapa orang Belanda mengibarkan bendera merah-putih-biru di atas Hotel Yamato (dulu Hotel Oranje). Pemuda Surabaya marah, memanjat atap hotel, dan merobek warna biru sehingga tersisa merah putih. Residen Soedirman mencoba menengahi, tetapi suasana makin tegang dan terjadi perkelahian yang menewaskan pemimpin Belanda, W.V.Ch. Ploegman.</p>
+    <p>Pada 22 Oktober 1945 Nahdlatul Ulama di bawah KH Hasyim Asy'ari menyerukan Resolusi Jihad. Seruan itu menggerakkan kiai, santri, dan rakyat dari banyak daerah Jawa Timur untuk datang ke Surabaya.</p></div></div>
+
+  <div class="ch"><h3 class="wipe">Pendaratan Inggris dan pertempuran pertama</h3><div class="wipe">
+    <p>Pada 25 Oktober 1945 Brigade 49 dari Divisi India ke-23, bagian dari pasukan Inggris di bawah Brigjen Mallaby, mendarat di Surabaya. Tugas resminya melucuti Jepang dan membebaskan tawanan perang. Rakyat curiga karena di antara mereka ada orang-orang NICA, dan pasukan ini bisa dipakai untuk mengembalikan Belanda.</p>
+    <p>Pada 27 Oktober pesawat Inggris menjatuhkan selebaran yang memerintahkan rakyat menyerahkan senjata. Perintah itu dianggap pelanggaran kesepakatan, sehingga pecah pertempuran. Dalam dua hari pasukan Inggris terpukul keras dan hampir kehilangan posisi.</p>
+    <p>Presiden Soekarno, Wakil Presiden Hatta, dan Menteri Amir Sjarifuddin dipanggil ke Surabaya dan berhasil mencapai gencatan senjata pada 30 Oktober. Di hari yang sama Mallaby tewas di dekat Jembatan Merah dalam keadaan yang sampai kini masih diperdebatkan.</p></div></div>
+
+  <div class="ch"><h3 class="wipe">Ultimatum 9 November</h3><div class="wipe">
+    <p>Kematian Mallaby dijadikan alasan oleh Inggris. Pengganti Mallaby, Mayjen E.C. Mansergh, mengeluarkan ultimatum pada 9 November: semua pemimpin dan orang bersenjata harus menyerah, menyerahkan senjata, dan menandatangani pernyataan sebelum pukul 06.00 pagi 10 November. Jika tidak, Inggris akan menyerang dengan segala kekuatan.</p>
+    <p>Pemerintah Surabaya berunding. Gubernur Jawa Timur Raden Mas Tumenggung Ario Soerjo menolak lewat siaran radio. Para pemuda dan pejuang sepakat: lebih baik mati daripada menyerah.</p></div></div>
+
+  <div class="ch"><h3 class="wipe">10 November: kota menolak menyerah</h3><div class="wipe">
+    <p>Pagi 10 November Inggris menyerang dengan kapal perang yang menembak dari laut, pesawat tempur dari udara, serta tank dan artileri di darat. Jumlah pasukannya sekitar 15.000. Di pihak Indonesia ada TKR, laskar, pemuda, santri, dan rakyat dengan senjata campuran serta persediaan terbatas.</p>
+    <p>Pertempuran paling hebat berlangsung beberapa hari pertama. Kota dikuasai Inggris sekitar tiga minggu kemudian, tetapi kerugian yang diderita pasukan Inggris jauh melebihi perkiraan. Jumlah korban Indonesia diperkirakan antara 6.000 dan 16.000 jiwa (angkanya beragam), banyak di antaranya warga sipil. Ribuan penduduk mengungsi ke luar kota.</p>
+    <p>Siaran radio Bung Tomo dari Radio Pemberontakan membakar semangat. Pekik "merdeka atau mati" menjadi tanda tekad rakyat menolak kembali dijajah.</p>
+    <p class="note">Kota jatuh secara militer, tetapi Surabaya menang secara moral dan politik.</p></div></div>
+
+  <div class="ch"><h3 class="wipe">Tokoh penting</h3><div class="wipe"><div class="ppl">
+    <div class="card"><b>Bung Tomo</b><p>Orator pemuda yang membakar semangat lewat siaran radio.</p></div>
+    <div class="card"><b>KH Hasyim Asy'ari</b><p>Pencetus Resolusi Jihad yang menggerakkan santri dan rakyat.</p></div>
+    <div class="card"><b>Gubernur Soerjo</b><p>Menolak ultimatum Inggris atas nama rakyat Jawa Timur.</p></div>
+    <div class="card"><b>Dr. Moestopo</b><p>Pimpinan pasukan Republik di Surabaya, ikut mengatur pertahanan kota.</p></div>
+  </div></div></div>
+
+  <div class="ch"><h3 class="wipe">Hasil dan dampak</h3><div class="wipe">
+    <p>Dalam jangka pendek Surabaya jatuh dan banyak korban. Namun dalam jangka panjang pertempuran ini menunjukkan kepada dunia, termasuk Inggris, bahwa Republik Indonesia bukan ciptaan Jepang dan didukung rakyat dengan kuat. Inggris akhirnya mengurangi keterlibatannya dan mendorong penyelesaian lewat perundingan Indonesia-Belanda.</p>
+    <p>Bagi bangsa sendiri Surabaya menjadi simbol keberanian. Pemerintah menetapkan 10 November sebagai Hari Pahlawan lewat Keputusan Presiden No. 316 Tahun 1959. Setiap tahun, bangsa Indonesia mengenang mereka yang gugur untuk mempertahankan kemerdekaan.</p></div></div>
+</section>
+
+<!-- ===== PERBANDINGAN ===== -->
+<section class="sec" id="banding">
+  <h2 class="big" data-split>Dua jalan dibandingkan</h2>
+  <div class="tb wipe"><table>
+    <thead><tr><th></th><th>Agresi Militer Belanda I</th><th>Pertempuran Surabaya</th></tr></thead>
+    <tbody>
+      <tr><td>Tanggal</td><td>21 Juli 1947 (gencatan 4 Agustus)</td><td>10 November 1945 (berlangsung sekitar 3 minggu)</td></tr>
+      <tr><td>Lawan</td><td>Belanda (Operatie Product)</td><td>Pasukan Inggris (Brigade 49, lalu Divisi ke-5)</td></tr>
+      <tr><td>Jalur utama</td><td>Diplomasi: PBB, KTN, lobi antarnegara</td><td>Perlawanan bersenjata rakyat dan TKR</td></tr>
+      <tr><td>Pelaku</td><td>Sjahrir, Agus Salim, Soemitro, Soedjatmoko, India, Australia</td><td>Bung Tomo, KH Hasyim Asy'ari, Gubernur Soerjo, Moestopo, pemuda dan santri</td></tr>
+      <tr><td>Hasil</td><td>Gencatan senjata, Komisi Tiga Negara, Renville; wilayah Republik menyusut</td><td>Kota jatuh, ribuan gugur, semangat nasional menguat</td></tr>
+      <tr><td>Warisan</td><td>Indonesia diakui sebagai pihak sah di PBB</td><td>Hari Pahlawan, simbol keberanian</td></tr>
+    </tbody></table></div>
+</section>
+
+<footer>
+  <h2 data-split>Merdeka itu <em>dijaga</em></h2>
+  <p class="wipe" style="margin-top:5vh;font-size:1.3rem">Di Surabaya rakyat menjawab ultimatum dengan keberanian. Di Lake Success para diplomat menjawab agresi dengan argumen. Dua cara yang berbeda, satu tekad yang sama: Indonesia tidak boleh kembali dijajah.</p>
+  <a class="btn" href="#atas">Kembali ke awal</a>
+  <small>Ringkasan sejarah untuk bahan belajar. Angka korban dan jumlah pasukan berbeda-beda di tiap sumber; periksa buku sejarah atau sumber akademik untuk rujukan resmi.</small>
+</footer>
+
+<script>
+(function(){
+const $=(s,p=document)=>[...p.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* pecah huruf untuk animasi kinetik */
+$('[data-split]').forEach(el=>{
+  const t=el.textContent,w=t.split(' ');let n=0;
+  el.setAttribute('aria-label',t);
+  el.innerHTML=w.map(x=>'<span style="display:inline-block;white-space:nowrap" aria-hidden="true">'+[...x].map(ch=>'<span class="m"><span class="c" style="--i:'+(n++)+'">'+ch+'</span></span>').join('')+'</span>').join(' ');
+});
+/* masuk layar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+  $('[data-n]',e.target).forEach(count);if(e.target.dataset.n)count(e.target);io.unobserve(e.target)}}),{threshold:.15});
+$('[data-split],.wipe,.stats').forEach(el=>io.observe(el));
+function count(el){if(el._d)return;el._d=1;const to=+el.dataset.n,t0=performance.now(),dur=1600;
+  (function f(t){const k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,4)));
+  el.textContent=v>=1000&&to!==1947&&to!==1959?v.toLocaleString('id-ID'):v;if(k<1)requestAnimationFrame(f)})(t0)}
+/* timeline horizontal */
+const hs=$('.hs');
+if(rm)hs.forEach(h=>h.classList.add('nohs'));
+/* kursor */
+const cur=$('.cur')[0];let cx=0,cy=0,mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+$('a,.card,.btn,.ev').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
+/* tombol magnetik + kartu miring */
+$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-r.left-r.width/2)*.3+'px,'+(e.clientY-r.top-r.height/2)*.3+'px)'});b.addEventListener('pointerleave',()=>b.style.transform='')});
+$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');c.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*10+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0');c.style.setProperty('--ry','0')})});
+/* acak huruf saat hover judul */
+$('.ch h3').forEach(h=>{const o=h.textContent;let id;h.addEventListener('pointerenter',()=>{if(rm)return;let n=0;clearInterval(id);id=setInterval(()=>{h.textContent=[...o].map((c,i)=>i<n||c===' '?c:'ABCDEFGHIJKLMNOPRSTUY'[Math.random()*21|0]).join('');if(++n>o.length){clearInterval(id);h.textContent=o}},28)})});
+/* loop scroll */
+const bar=$('#bar')[0],mq=$('.mq'),par=$('[data-p]'),circ=$('.circ');
+let ly=scrollY,vel=0;
+function tick(){
+  const y=scrollY,H=innerHeight,max=document.documentElement.scrollHeight-H;
+  bar.style.transform='scaleX('+(y/max)+')';
+  vel+=((y-ly)-vel)*.12;ly=y;
+  mq.forEach(m=>m.style.setProperty('--k',Math.max(-12,Math.min(12,-vel*.25))+'deg'));
+  par.forEach(p=>{p.style.transform='translateY('+((y-p.parentElement.offsetTop)*p.dataset.p)+'px)'});
+  circ.forEach(s=>{const r=s.getBoundingClientRect(),k=Math.max(0,Math.min(1,(H-r.top)/(H*.75)));s.style.setProperty('--r0',(k*150)+'%')});
+  if(!rm)hs.forEach(h=>{const tr=$('.track',h)[0],w=tr.scrollWidth-innerWidth,r=h.getBoundingClientRect();
+    h.style.height=(w+H)+'px';const k=Math.max(0,Math.min(1,-r.top/(h.offsetHeight-H)));tr.style.transform='translateX('+(-k*w)+'px)'});
+  cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px)';
+  requestAnimationFrame(tick)}
+tick();
+addEventListener('load',()=>document.body.classList.add('ready'));
+})();
+</script>
+</body>
+</html>
